@@ -22,8 +22,8 @@ public class Day02Tests
     }
 
     [Theory]
-    [InlineData("02.example.txt", "TODO")]
-    [InlineData("02.txt", "TODO")]
+    [InlineData("02.example4.txt", "33")]
+    [InlineData("02.txt", "todo")]
     public void Part2(string fileName, string expected)
     {
         Assert.Equal(expected, Day02.Part2(ReadInput(fileName)[0].ToArray()));

@@ -33,7 +33,9 @@ public class Day02 : BaseDay
 
     public static string Part2(char[] input)
     {
-        return "TODO";
+        char[] order = ['r', 'o', 'y', 'g', 'b', 'v'];
+        char[] result = input.OrderBy(c => Array.IndexOf(order, c)).ToArray();
+        return Part1(result);
     }
 
 }
