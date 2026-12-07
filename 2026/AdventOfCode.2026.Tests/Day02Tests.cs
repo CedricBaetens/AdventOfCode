@@ -23,7 +23,7 @@ public class Day02Tests
 
     [Theory]
     [InlineData("02.example4.txt", "33")]
-    [InlineData("02.txt", "todo")]
+    [InlineData("02.txt", "5935")]
     public void Part2(string fileName, string expected)
     {
         Assert.Equal(expected, Day02.Part2(ReadInput(fileName)[0].ToArray()));

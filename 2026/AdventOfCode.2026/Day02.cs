@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace AdventOfCode._2026;
 
 public class Day02 : BaseDay
@@ -33,9 +35,29 @@ public class Day02 : BaseDay
 
     public static string Part2(char[] input)
     {
-        char[] order = ['r', 'o', 'y', 'g', 'b', 'v'];
-        char[] result = input.OrderBy(c => Array.IndexOf(order, c)).ToArray();
-        return Part1(result);
+        var result = sequence + sequence;
+
+        var list = input.ToList();
+        var count = 0;
+
+        while (list.Count > 0)
+        {
+            var (character, index) = getHighest(result, list);
+            count += index;
+            list.Remove(character);
+            result = result[index..];
+            result += sequence;
+        }
+
+        return count.ToString();
+
+    }
+
+    private static (char character, int index) getHighest(string value, List<char> input)
+    {
+        var highest = input.Select(x => (character: x, count: value[1..].IndexOf(x) + 1)).OrderByDescending(x => x.count);
+        var result = highest.First();
+        return result;
     }
 
 }
