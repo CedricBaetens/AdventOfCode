@@ -20,5 +20,12 @@ public class Day01 : BaseDay
         return result.ToString();
     }
 
-    public static string Part2(string[] input) => "Unsolved";
+    public static string Part2(string[] input)
+    {
+        var numbers = input.Select(x => int.Parse(x));
+        var counts = numbers.CountBy(x => x).OrderBy(x => x.Value);
+        var result = counts.Select(x => x.Key).Take(3).Aggregate((x, y) => x * y);
+        return result.ToString();
+    }
+
 }

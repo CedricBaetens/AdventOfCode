@@ -19,8 +19,8 @@ public class Day01Tests
     }
 
     [Theory]
-    [InlineData("01.example.txt", "TODO", Skip = "Awaiting the Part 2 example answer.")]
-    [InlineData("01.txt", "TODO", Skip = "Awaiting the Part 2 actual answer.")]
+    [InlineData("01.example.txt", "193050")]
+    [InlineData("01.txt", "284762202")]
     public void Part2(string fileName, string expected)
     {
         Assert.Equal(expected, Day01.Part2(ReadInput(fileName)));
