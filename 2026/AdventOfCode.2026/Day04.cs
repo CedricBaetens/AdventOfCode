@@ -57,6 +57,37 @@ public class Day04 : BaseDay
 
     public static string Part2(string[] input)
     {
-        return "Unsolved";
+        var value = string.Join("", input);
+
+        var chunks = Enumerable.Range(1, value.Length)
+                        .Select(x => value.Chunk(x))
+                        .ToList();
+
+        var matches = chunks.Where(chunk =>
+        {
+            var maxLength = chunk.Max(s => s.Length);
+            for (var i = 0; i < maxLength; i++)
+            {
+                var chars = chunk
+                    .Select(s => s.ElementAtOrDefault(i))
+                    .Where(c => c is not ('?' or '\0'))
+                    .Distinct();
+
+                if (chars.Count() > 1)
+                {
+                    return false;
+                }
+
+            }
+            return true;
+        });
+
+
+        var count = matches
+        .Select(x => x.First().Count())
+        .OrderBy(x => x)
+        .First();
+
+        return count.ToString();
     }
 }
