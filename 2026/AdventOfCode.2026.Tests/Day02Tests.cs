@@ -4,28 +4,34 @@ namespace AdventOfCode._2026.Tests;
 
 public class Day02Tests
 {
-    private static string[] ReadInput(string fileName)
-    {
-        return File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "Inputs", fileName));
-    }
-
+    private static char[] ReadInput(string fileName, int lineNumber) =>
+        File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "Inputs", fileName))[lineNumber - 1].ToCharArray();
 
     [Theory]
-    [InlineData("02.example0.txt", "16")]
-    [InlineData("02.example1.txt", "11")]
-    [InlineData("02.example2.txt", "30")]
-    [InlineData("02.example3.txt", "35")]
-    [InlineData("02.txt", "3681")]
-    public void Part1(string fileName, string expected)
+    [InlineData(1, "16")]
+    [InlineData(2, "11")]
+    [InlineData(3, "30")]
+    [InlineData(4, "35")]
+    public void Part1Example(int exampleNumber, string expected)
     {
-        Assert.Equal(expected, Day02.Part1(ReadInput(fileName)[0].ToArray()));
+        Assert.Equal(expected, Day02.Part1(ReadInput("02.example.txt", exampleNumber)));
     }
 
-    [Theory]
-    [InlineData("02.example4.txt", "33")]
-    [InlineData("02.txt", "5935")]
-    public void Part2(string fileName, string expected)
+    [Fact]
+    public void Part1()
     {
-        Assert.Equal(expected, Day02.Part2(ReadInput(fileName)[0].ToArray()));
+        Assert.Equal("3681", Day02.Part1(ReadInput("02.txt", 1)));
+    }
+
+    [Fact]
+    public void Part2Example()
+    {
+        Assert.Equal("33", Day02.Part2(ReadInput("02.example.txt", 5)));
+    }
+
+    [Fact]
+    public void Part2()
+    {
+        Assert.Equal("5935", Day02.Part2(ReadInput("02.txt", 1)));
     }
 }
