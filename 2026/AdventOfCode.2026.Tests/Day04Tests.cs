@@ -22,15 +22,15 @@ public class Day04Tests
 
     [Theory]
     [InlineData("04.part1.example.txt", "16")]
-    [InlineData("04.txt", "TODO", Skip = "Awaiting actual answer.")]
+    [InlineData("04.txt", "7956")]
     public void Part1(string fileName, string expected)
     {
         Assert.Equal(expected, Day04.Part1(ReadInput(fileName)));
     }
 
     [Theory]
-    [InlineData("04.part2.example.txt", "TODO", Skip = "Awaiting Part 2 example.")]
-    [InlineData("04.txt", "TODO", Skip = "Awaiting actual answer.")]
+    [InlineData("04.part2.example.txt", "TODO")]
+    [InlineData("04.txt", "TODO")]
     public void Part2(string fileName, string expected)
     {
         Assert.Equal(expected, Day04.Part2(ReadInput(fileName)));
