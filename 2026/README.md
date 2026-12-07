@@ -1,21 +1,20 @@
 # Advent of Code 2026
 
-Each day is a separate Rust binary. From this directory, paste your Day 1 input
-into `inputs/01.txt`, write your code in `src/bin/day01.rs`, and run:
+Run these commands from this directory with the .NET 10 SDK.
 
 ```sh
-cargo run --bin day01
+dotnet run --project AdventOfCode.2026 -- 1
+dotnet test
+dotnet test --filter FullyQualifiedName~Day01Tests
 ```
 
-Keep each day in one file. Use `main` to load the input and print results.
-Put the puzzle logic in `part1` and `part2`. When implementing a part, give
-it the return type its answer needs and print that value in `main`.
-If both parts need the same parsing, add a local `parse` function and call it
-once in `main`.
+Omit the day number to run the latest day, or pass `all` to run every implemented day.
+Keep two files per day in `inputs/`. Put the puzzle example in `NN.example.txt`
+and your actual input in `NN.txt`. The runner reads the actual input.
 
-Put example tests in a `#[cfg(test)] mod tests` block at the bottom of the
-day's file. Run just that day's tests with `cargo test --bin day01`.
+Each part has two test cases, one per file. Set the expected answer next to its
+filename in `InlineData` and remove that row's `Skip` when ready.
 
-For Day 2, copy `src/bin/day01.rs` to `src/bin/day02.rs`, paste your input
-into `inputs/02.txt`, and change the input path in the new binary to match.
-Run `cargo run --bin day02`. Cargo discovers each new day automatically.
+To start another day, copy `AdventOfCode.2026/Day01.cs` and
+`AdventOfCode.2026.Tests/Day01Tests.cs`, rename the files and day references,
+and create both input files.
